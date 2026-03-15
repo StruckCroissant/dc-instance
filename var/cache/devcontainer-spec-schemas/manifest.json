@@ -1,0 +1,17 @@
+{
+  "hash": "bf1584b8d8c7cd554fbaaa3482976e9e4f50837b6d0aabe2745e8728730a172d",
+  "files": [
+    {
+      "name": "devContainer.base.schema.json",
+      "sha": "86709ecabe9673252a3c5bf13d412342d437b5d7"
+    },
+    {
+      "name": "devContainer.schema.json",
+      "sha": "652f1bf9ae1a79f8ea1506c4f3acf3ecaa14644e"
+    },
+    {
+      "name": "devContainerFeature.schema.json",
+      "sha": "9e0c31c0b0594f173179dd0ef3392168f290df6c"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+    "dockerComposeFile": [
+        "../../../docker-compose.yml"
+    ],
+    "service": "vue-dev",
+    "workspaceFolder": "/app",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "Vue.volar",
+                "dbaeumer.vscode-eslint"
+            ]
+        }
+    }
+}

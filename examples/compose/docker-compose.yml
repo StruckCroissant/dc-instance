@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # The dev environment
   vue-dev:
@@ -20,4 +18,4 @@ services:
       context: .
       target: prod
     ports:
-      - "8080:80"
+      - "${PROD_PORT:-8081}:80"

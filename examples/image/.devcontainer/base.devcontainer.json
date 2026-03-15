@@ -1,0 +1,9 @@
+{
+  "image": "node:20-alpine",
+  "workspaceFolder": "/workspace",
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint"]
+    }
+  }
+}
