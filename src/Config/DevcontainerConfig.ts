@@ -169,6 +169,7 @@ export class DevcontainerConfigService {
       ...baseConfig,
       name: `Vue Dev (${instanceName})`,
       initializeCommand: buildInitializeCommand(env),
+      overrideCommand: true,
       userEnvProbe: "none",
     };
   }

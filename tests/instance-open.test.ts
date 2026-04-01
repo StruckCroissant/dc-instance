@@ -167,13 +167,12 @@ describe("InstanceLauncher", () => {
     await launcher.launch("test");
 
     const expectedHex = Buffer.from("abc123", "utf8").toString("hex");
-    const expectedRemote = `attached-container+${expectedHex}`;
+    const expectedUri = `vscode-remote://attached-container+${expectedHex}/app`;
 
     expect(mocks.executorRun).toHaveBeenCalledWith("code", [
       "--new-window",
-      "--remote",
-      expectedRemote,
-      "/app",
+      "--folder-uri",
+      expectedUri,
     ]);
   });
 
@@ -196,15 +195,14 @@ describe("InstanceLauncher", () => {
     await launcher.launch("test");
 
     const expectedHex = Buffer.from("abc123", "utf8").toString("hex");
-    const expectedRemote = `attached-container+${expectedHex}`;
+    const expectedUri = `vscode-remote://attached-container+${expectedHex}/app`;
 
     expect(mocks.executorRun).toHaveBeenCalledWith("cmd.exe", [
       "/c",
       "code",
       "--new-window",
-      "--remote",
-      expectedRemote,
-      "/app",
+      "--folder-uri",
+      expectedUri,
     ]);
   });
 });

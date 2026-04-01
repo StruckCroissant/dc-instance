@@ -1,7 +1,10 @@
 {
   "image": "node:20-alpine",
   "workspaceFolder": "/workspaces",
-  "initializeCommand": ["mkdir -p /workspaces", "npm install"],
+  "initializeCommand": [
+    "mkdir -p /workspaces", 
+    "npm install"
+  ],
   "customizations": {
     "vscode": {
       "extensions": ["dbaeumer.vscode-eslint"]

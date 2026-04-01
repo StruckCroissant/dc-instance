@@ -160,8 +160,9 @@ export class InstanceLauncher {
     containerId: string,
     remoteWorkspace: string,
   ): Promise<void> {
-    const remoteArg = `attached-container+${Buffer.from(containerId, "utf8").toString("hex")}`;
-    const workspaceArg = remoteWorkspace || "/app";
+    const hex = Buffer.from(containerId, "utf8").toString("hex");
+    const workspacePath = remoteWorkspace || "/app";
+    const folderUri = `vscode-remote://attached-container+${hex}${workspacePath}`;
 
     if (this.isWsl && this.executor.commandExists("cmd.exe")) {
       this.reporter.info("Opening VS Code on Windows host...");
@@ -169,17 +170,15 @@ export class InstanceLauncher {
         "/c",
         "code",
         "--new-window",
-        "--remote",
-        remoteArg,
-        workspaceArg,
+        "--folder-uri",
+        folderUri,
       ]);
     } else if (this.executor.commandExists("code")) {
       this.reporter.info("Opening VS Code...");
       await this.executor.run("code", [
         "--new-window",
-        "--remote",
-        remoteArg,
-        workspaceArg,
+        "--folder-uri",
+        folderUri,
       ]);
     } else {
       this.reporter.warn(
